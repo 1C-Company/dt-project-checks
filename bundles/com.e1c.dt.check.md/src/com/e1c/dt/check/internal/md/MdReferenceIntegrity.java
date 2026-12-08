@@ -115,7 +115,7 @@ import com.e1c.g5.v8.dt.check.settings.IssueSeverity;
  * @author Alexander Tretyakevich
  */
 public final class MdReferenceIntegrity
-    implements ICheck
+    implements ICheck<Object>
 {
     // @formatter:off
     private static final Map<EClass, CheckDef> CHECKED_COLLECTIONS = Map.of(
@@ -384,7 +384,7 @@ public final class MdReferenceIntegrity
         {
             IBmObject topBmObject = bmObject.bmGetTopObject();
             CheckDef checkDef = CHECKED_COLLECTIONS.get(topBmObject.eClass());
-            if (checkDef == null)
+            if (checkDef == null || feature == null)
             {
                 return;
             }
